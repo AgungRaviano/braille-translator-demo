@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrailleTranslate</title>
+<style>
+:root{--bg:#e8ecf1;--card:#fff;--ink:#16213a;--mut:#4d5b73;--line:#c9d1dc;--pri:#0e6b63;--pi:#fff;--warn:#b45309;--err:#b42318;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1626;--card:#18223a;--ink:#e9eef8;--mut:#a3b0c7;--line:#2c3a58;--pri:#3cc2b4;--pi:#07201d;--warn:#f0a04b;--err:#ff8a7a;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.logo{display:grid;grid-template-columns:repeat(2,10px);gap:5px;padding:9px;background:var(--ink);border-radius:10px}.logo i{width:10px;height:10px;border-radius:50%;background:#e9eef8}.logo i.o{background:#ffffff33}
+h1{font-size:1.25rem;margin:0}header p{margin:0;color:var(--mut);font-size:.92rem}h2{font-size:1.05rem;margin:0 0 12px}
+nav{margin-left:auto;display:flex;gap:8px}
+button,.dz{font:inherit}button{border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;min-height:44px;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.pri{background:var(--pri)!important;color:var(--pi)!important;border-color:var(--pri)!important;font-weight:600}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.grid{display:grid;gap:16px}@media(min-width:900px){.grid{grid-template-columns:minmax(300px,420px) 1fr;align-items:start}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.dz{display:block;border:2px dashed var(--line);border-radius:12px;padding:22px 14px;text-align:center;cursor:pointer}.dz.over,.dz:hover{border-color:var(--pri)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.mut,.hint{color:var(--mut);font-size:.88rem}
+.prev{display:none;gap:12px;align-items:center;margin-top:12px}.prev.on{display:flex}.prev img{width:72px;height:72px;object-fit:cover;border-radius:8px}
+.tips{margin-top:14px;padding:12px;border-radius:10px;background:color-mix(in srgb,var(--pri) 10%,transparent);font-size:.9rem}
+details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:600}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:10px}.chk input{margin-top:4px;width:18px;height:18px;accent-color:var(--pri)}input[type=range]{width:100%;accent-color:var(--pri)}
+.status{min-height:1.4em;margin:0 0 8px}.err{color:var(--err)}
+.banner{display:none;margin-bottom:12px;padding:10px 12px;border-radius:10px;border:1px solid var(--warn);font-size:.9rem}.banner.on{display:block}
+.out{font:1.35rem/1.7 ui-serif,Georgia,serif;white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:14px 16px;min-height:90px}.q{background:color-mix(in srgb,var(--warn) 30%,transparent);border-bottom:2px solid var(--warn);padding:0 3px}
+.chips{display:flex;gap:10px;flex-wrap:wrap}.chip{text-align:left;border-width:2px;font:inherit;padding:8px 12px}.chip b{font:1.3rem/1.2 ui-serif,Georgia,serif;display:block}.chip.low{border-color:var(--warn)}.chip[aria-pressed=true]{border-color:var(--pri);background:color-mix(in srgb,var(--pri) 14%,var(--card));color:var(--ink)}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.tile{border:1px solid var(--line);border-radius:10px;padding:6px 10px;text-align:center;min-width:54px}.tile b{font:1.2rem ui-serif,Georgia,serif;display:block}.tile span{font-size:1.4rem;display:block}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0;padding:0}.stats dt{font-size:.8rem;color:var(--mut)}.stats dd{margin:0;font-weight:700}
+canvas{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);margin-top:8px;display:block}
+.br{font-size:2.2rem;line-height:1.5;min-height:130px;letter-spacing:.05em;white-space:pre-wrap;word-break:break-all}
+textarea{width:100%;min-height:130px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:1.4rem/1.5 ui-serif,Georgia,serif;background:var(--card);color:var(--ink);resize:vertical}
+.cols{display:grid;gap:12px}@media(min-width:760px){.cols{grid-template-columns:1fr auto 1fr}}
+.dots{display:grid;grid-template-columns:repeat(2,56px);grid-auto-flow:column;grid-template-rows:repeat(3,56px);gap:10px}.dots button{border-radius:50%;padding:0;border:2px solid var(--ink);font-weight:700}
+[hidden]{display:none!important}
+</style></head><body><div class="wrap">
+<header><div class="logo" aria-hidden="true"><i></i><i class="o"></i><i></i><i></i><i class="o"></i><i></i></div>
+<div><h1>BrailleTranslate</h1><p>Foto halaman Braille jadi teks Indonesia</p></div>
+<nav aria-label="Menu utama"><button type="button" id="t-foto" aria-pressed="true">Foto ke teks</button><button type="button" id="t-man" aria-pressed="false">Terjemahan manual</button></nav></header>
+
+<div id="v-foto" class="grid">
+<section class="card"><h2>Ambil gambar</h2>
+<label class="dz" id="dz" tabindex="0" for="file"><b>Seret foto ke sini atau ketuk untuk memilih</b><br><span class="mut">JPG, PNG, atau WEBP, maksimal 8 MB</span></label>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden><input id="cam" type="file" accept="image/*" capture="environment" hidden>
+<div class="row"><button type="button" id="b-pick">Pilih berkas</button><button type="button" id="b-cam">Foto dengan kamera</button></div>
+<div class="prev" id="prev"><img id="thumb" alt="Pratinjau"><div><b id="fname"></b><div class="mut" id="fsize"></div></div></div>
+<div class="tips"><b>Supaya hasil lebih akurat</b><br>Potret dari atas dengan HP sejajar kertas, cahaya dari samping, seluruh halaman masuk frame.</div>
+<details><summary>Pengaturan</summary>
+<label for="conf" style="display:flex;justify-content:space-between;margin-top:12px"><span>Ambang keyakinan</span><b id="confv">0,40</b></label><input id="conf" type="range" min="0.1" max="0.6" step="0.05" value="0.4">
+<label class="chk"><input id="auto" type="checkbox"><span>Bacakan otomatis setelah terbaca</span></label>
+<label for="rate" style="display:flex;justify-content:space-between;margin-top:12px"><span>Kecepatan suara</span><b id="ratev">1,0×</b></label><input id="rate" type="range" min="0.5" max="1.5" step="0.1" value="1"></details>
+<button type="button" class="pri" id="go" disabled style="width:100%;margin-top:14px">Terjemahkan</button></section>
+
+<section class="card"><h2>Hasil</h2>
+<div class="banner" id="demo" role="note"><b>Mode demo.</b> Server tidak tersambung, jadi ini hanya contoh tampilan, bukan hasil model.</div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<p class="mut" id="empty">Pilih foto lalu tekan Terjemahkan. Teks dan kata terdeteksi akan muncul di sini.</p>
+<div id="res" hidden>
+<div class="out" id="out" tabindex="0" aria-label="Teks hasil"></div>
+<div class="row"><button type="button" id="b-copy">Salin teks</button><button type="button" id="b-say">Dengarkan semua</button><button type="button" id="b-dl">Unduh .txt</button></div>
+<dl class="stats"><div><dt>Karakter</dt><dd id="n-ch">0</dd></div><div><dt>Kata</dt><dd id="n-w">0</dd></div><div><dt>Kurang yakin</dt><dd id="n-lo">0</dd></div><div><dt>Waktu</dt><dd id="n-ms">-</dd></div></dl>
+<h2 style="margin-top:14px">Kata terdeteksi</h2><div class="chips" id="chips"></div>
+<div id="det" hidden style="margin-top:12px;border-top:1px solid var(--line);padding-top:12px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b id="d-w" style="font:1.6rem ui-serif,Georgia,serif"></b><span id="d-b" style="font-size:1.6rem"></span></div><div class="tiles" id="tiles"></div><button type="button" class="pri" id="b-word">Dengarkan kata</button></div>
+<div style="margin-top:16px;border-top:1px solid var(--line);padding-top:12px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Gambar dan deteksi</b><label class="chk" style="margin:0"><input id="showbox" type="checkbox" checked><span>Tampilkan kotak</span></label></div>
+<canvas id="cv" role="img" aria-label="Foto dengan kotak deteksi"></canvas><p class="hint">Hijau: yakin. Jingga: kurang yakin (di bawah 60%). Tebal: kata yang dipilih.</p></div></div></section></div>
+
+<div id="v-man" hidden><section class="card"><h2>Terjemahan manual</h2>
+<div class="cols"><div><label for="in" id="l-in" style="font-weight:600">Teks Indonesia</label><textarea id="in">halo dunia</textarea></div>
+<button type="button" id="swap" aria-label="Tukar arah terjemahan" style="align-self:center">⇄</button>
+<div><b id="l-out">Braille</b><div class="br" id="mout" aria-live="polite"></div><div class="row"><button type="button" id="m-copy">Salin</button></div></div></div>
+<p class="hint">Mencakup huruf a–z, angka, kapital, dan tanda baca dasar (Braille tingkat 1). Tingkat 2 belum didukung.</p>
+<h2 style="margin-top:18px">Ketik dengan titik Braille</h2><p class="hint">Ketuk titik yang timbul pada satu sel, lalu tambahkan.</p>
+<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:center"><div class="dots" id="dots"></div>
+<div><div id="cellg" style="font-size:3rem;line-height:1">⠀</div><div id="cellc" class="mut"></div></div>
+<div class="row"><button type="button" class="pri" id="c-add">Tambah huruf</button><button type="button" id="c-sp">Spasi</button><button type="button" id="c-del">Hapus terakhir</button></div></div></section></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),MAXB=8*1024*1024,LOW=.6;
+const D={a:'1',b:'12',c:'14',d:'145',e:'15',f:'124',g:'1245',h:'125',i:'24',j:'245',k:'13',l:'123',m:'134',n:'1345',o:'135',p:'1234',q:'12345',r:'1235',s:'234',t:'2345',u:'136',v:'1236',w:'2456',x:'1346',y:'13456',z:'1356'},P={',':'2',';':'23',':':'25','.':'256','!':'235','-':'36'};
+const mk=s=>[...s].reduce((m,d)=>m+(1<<(d-1)),0),G=m=>String.fromCharCode(0x2800+m),L2M={},M2L={},P2M={},M2P={};
+for(const k in D){L2M[k]=mk(D[k]);M2L[L2M[k]]=k}for(const k in P){P2M[k]=mk(P[k]);M2P[P2M[k]]=k}
+const DG='abcdefghij',DN='1234567890';
+function enc(t){let o='',num=false;for(const c of t){const l=c.toLowerCase();
+ if(c===' '||c==='\n'){o+=c;num=false}else if(DN.includes(c)){if(!num){o+=G(60);num=true}o+=G(L2M[DG[DN.indexOf(c)]])}
+ else if(L2M[l]){if(c!==l)o+=G(32);o+=G(L2M[l]);if(num)num=false}else if(P2M[c]!==undefined){o+=G(P2M[c])}else o+='?'}return o}
+function dec(t){let o='',cap=false,num=false;for(const c of t){const m=c.charCodeAt(0)-0x2800;
+ if(c===' '||c==='\n'){o+=c;num=false;cap=false}else if(m===32)cap=true;else if(m===60)num=true;
+ else if(m>0&&m<64){let ch=M2L[m]||M2P[m]||'?';if(num&&DG.includes(ch))ch=DN[DG.indexOf(ch)];else if(cap&&ch.length&&/[a-z]/.test(ch))ch=ch.toUpperCase();cap=false;o+=ch}else o+=c==='?'?'?':''}return o}
+let file,img,data,sel=-1,busy=false;const syn=window.speechSynthesis;
+function msg(t,c=''){const s=$('status');s.className='status '+c;s.textContent=t}
+const fmt=b=>b>1048576?(b/1048576).toFixed(1)+' MB':Math.round(b/1024)+' KB';
+$('t-foto').onclick=$('t-man').onclick=e=>{const f=e.target.id==='t-foto';$('v-foto').hidden=!f;$('v-man').hidden=f;$('t-foto').setAttribute('aria-pressed',f);$('t-man').setAttribute('aria-pressed',!f)};
+function setFile(f){if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type))return msg('Format tidak didukung. Pakai JPG, PNG, atau WEBP.','err');
+ if(f.size>MAXB)return msg('Berkas '+fmt(f.size)+' terlalu besar. Maksimal 8 MB.','err');
+ const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{img=im;file=f;$('thumb').src=u;$('fname').textContent=f.name;$('fsize').textContent=fmt(f.size);$('prev').classList.add('on');$('go').disabled=false;msg('Foto siap. Tekan Terjemahkan.')};im.onerror=()=>msg('Foto tidak bisa dibuka.','err');im.src=u}
+$('b-pick').onclick=()=>$('file').click();$('b-cam').onclick=()=>$('cam').click();$('file').onchange=$('cam').onchange=e=>setFile(e.target.files[0]);
+const dz=$('dz');dz.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
+['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over')}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over')}));dz.addEventListener('drop',e=>setFile(e.dataTransfer.files[0]));
+$('conf').oninput=e=>$('confv').textContent=(+e.target.value).toFixed(2).replace('.',',');$('rate').oninput=e=>$('ratev').textContent=(+e.target.value).toFixed(1).replace('.',',')+'×';
+$('go').onclick=async()=>{if(!file||busy)return;busy=true;$('go').disabled=true;$('demo').classList.remove('on');msg('Membaca halaman… biasanya beberapa detik.');
+ const fd=new FormData();fd.append('image',file);fd.append('conf',$('conf').value);fd.append('koreksi',false);const ac=new AbortController(),to=setTimeout(()=>ac.abort(),90000);
+ try{const r=await fetch('/api/translate',{method:'POST',body:fd,signal:ac.signal});if(r.status===404||r.status===405)throw new TypeError('x');
+  if(!r.ok){let d='';try{d=(await r.json()).detail||''}catch(_){}throw new Error(d||'Server menolak gambar (kode '+r.status+').')}show(await r.json());msg('Selesai.')}
+ catch(e){if(e instanceof TypeError){show(demo());$('demo').classList.add('on');msg('Server tidak dapat dihubungi, menampilkan contoh.','err')}else if(e.name==='AbortError')msg('Terlalu lama (lebih dari 90 detik). Coba foto yang lebih kecil.','err');else msg(e.message,'err')}
+ finally{clearTimeout(to);busy=false;$('go').disabled=false}};
+function show(d){data=d;sel=-1;$('empty').hidden=true;$('res').hidden=false;const o=$('out');o.textContent='';
+ for(const c of d.text||''){if(c==='?'){const s=document.createElement('span');s.className='q';s.textContent=c;o.append(s)}else o.append(c)}
+ if(!d.text)o.textContent='Tidak ada karakter Braille yang terbaca. Coba foto ulang dengan cahaya miring dan frame lebih dekat.';
+ const w=d.words||[];$('n-ch').textContent=d.n_chars??(d.boxes||[]).length;$('n-w').textContent=w.length;$('n-lo').textContent=(d.boxes||[]).filter(b=>b.conf<LOW).length;$('n-ms').textContent=d.timing_ms?((d.timing_ms.total||0)/1000).toFixed(1)+' dtk':'-';
+ const ch=$('chips');ch.textContent='';w.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.className='chip'+(x.conf<LOW?' low':'');b.setAttribute('aria-pressed','false');
+  b.innerHTML='<b></b><span class="mut"></span>';b.firstChild.textContent=x.text;b.lastChild.textContent=Math.round(x.conf*100)+'%'+(x.conf<LOW?', kurang yakin':'');b.onclick=()=>pick(i);ch.append(b)});
+ $('det').hidden=true;draw();if($('auto').checked)say(d.text)}
+function pick(i){sel=i;[...$('chips').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));const w=data.words[i];$('det').hidden=false;$('d-w').textContent=w.text;$('d-b').textContent=enc(w.text);
+ const t=$('tiles');t.textContent='';for(const id of w.box_ids){const b=data.boxes[id];if(!b.char)continue;const e=document.createElement('div');e.className='tile';e.innerHTML='<b></b><span></span><small class="mut"></small>';e.children[0].textContent=b.char;e.children[1].textContent=enc(b.char);e.children[2].textContent=Math.round(b.conf*100)+'%';t.append(e)}draw()}
+function draw(){const c=$('cv');c.width=img.naturalWidth;c.height=img.naturalHeight;const g=c.getContext('2d');g.drawImage(img,0,0);if(!$('showbox').checked||!data)return;
+ const lw=Math.max(2,c.width/450),s=new Set(sel>=0?data.words[sel].box_ids:[]);(data.boxes||[]).forEach((b,i)=>{const on=s.has(i);g.lineWidth=on?lw*2.2:lw;g.strokeStyle=on?'#2563eb':b.conf<LOW?'#d97706':'#0e8a5f';g.strokeRect(b.x1,b.y1,b.x2-b.x1,b.y2-b.y1)})}
+$('showbox').onchange=draw;
+const cur=()=>data?(data.text_corrected||data.text||''):'';
+$('b-copy').onclick=async()=>{try{await navigator.clipboard.writeText(cur())}catch(_){const a=document.createElement('textarea');a.value=cur();document.body.append(a);a.select();document.execCommand('copy');a.remove()}msg('Teks disalin.')};
+$('b-dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([cur()],{type:'text/plain;charset=utf-8'}));a.download=(file?file.name.replace(/\.[^.]+$/,''):'hasil')+'.txt';a.click();URL.revokeObjectURL(a.href)};
+function say(t){if(!syn||!t)return;syn.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\?/g,' '));u.lang='id-ID';u.rate=+$('rate').value;syn.speak(u)}
+if(!syn){$('b-say').hidden=true;$('b-word').hidden=true}$('b-say').onclick=()=>syn.speaking?syn.cancel():say(cur());$('b-word').onclick=()=>say(data.words[sel].text);
+function demo(){const W=img.naturalWidth,H=img.naturalHeight,L=['halo','dunia'],boxes=[],words=[];let id=0;L.forEach((t,r)=>{const ids=[];[...t].forEach((c,i)=>{const x=W*.1+i*W*.12,y=H*.2+r*H*.3;boxes.push({x1:x,y1:y,x2:x+W*.08,y2:y+H*.16,label:0,char:c,conf:r===0&&i===3?.42:.8+((i*7)%15)/100});ids.push(id++)});words.push({text:t,box_ids:ids,conf:Math.min(...ids.map(i=>boxes[i].conf))})});
+ return{text:L.join('\n'),words,boxes,n_chars:boxes.length,timing_ms:{total:0}}}
+// terjemahan manual
+let dir='tb',bits=new Set();const mi=$('in');
+function conv(){$('mout').textContent=dir==='tb'?enc(mi.value):dec(mi.value)}mi.oninput=conv;
+$('swap').onclick=()=>{const o=$('mout').textContent;dir=dir==='tb'?'bt':'tb';$('l-in').textContent=dir==='tb'?'Teks Indonesia':'Braille';$('l-out').textContent=dir==='tb'?'Braille':'Teks Indonesia';$('mout').className=dir==='tb'?'br':'out';mi.value=o;conv()};
+$('mout').className='br';
+$('m-copy').onclick=()=>navigator.clipboard&&navigator.clipboard.writeText($('mout').textContent);
+for(let n=1;n<=6;n++){const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed','false');b.setAttribute('aria-label','Titik '+n);b.onclick=()=>{bits.has(n)?bits.delete(n):bits.add(n);b.setAttribute('aria-pressed',bits.has(n));cell()};$('dots').append(b)}
+function cell(){const m=[...bits].reduce((a,n)=>a+(1<<(n-1)),0);$('cellg').textContent=m?G(m):'⠀';$('cellc').textContent=m?'Titik '+[...bits].sort().join(', ')+' = '+(M2L[m]||M2P[m]||(m===32?'(kapital)':m===60?'(angka)':'?')):''}
+$('c-add').onclick=()=>{const m=[...bits].reduce((a,n)=>a+(1<<(n-1)),0);if(!m)return;mi.value+=dir==='bt'?G(m):(M2L[m]||M2P[m]||'');conv()};
+$('c-sp').onclick=()=>{mi.value+=' ';conv()};$('c-del').onclick=()=>{mi.value=[...mi.value].slice(0,-1).join('');conv()};conv();
+</script></body></html>
