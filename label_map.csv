@@ -1,0 +1,64 @@
+label,titik,unicode,indonesia,indonesia_lain,rusia,simbol_umum_angelina,valid_angelina
+1,1,⠁,a,angka 1 (sesudah tanda angka),а,,ya
+2,2,⠂,,koma; pemisah ribuan hanya bila diikuti angka (sel a–j),,",",ya
+3,12,⠃,b,angka 2 (sesudah tanda angka),б,,ya
+4,3,⠄,,apostrof; elipsis = 3-3-3; bagian penutup petik tunggal 356-3; minus bila tepat sebelum tanda angka,apostrof,,ya
+5,13,⠅,k,,к,,ya
+6,23,⠆,,"titik koma (Nawawi, PR liblouis; tidak ada di handout Subagya)",,;,ya
+7,123,⠇,l,,л,,ya
+8,4,⠈,,,tanda tekanan (aksen),,ya
+9,14,⠉,c,angka 3 (sesudah tanda angka),ц,,ya
+10,24,⠊,i,angka 9 (sesudah tanda angka),и,,ya
+11,124,⠋,f,angka 6 (sesudah tanda angka),ф,,ya
+12,34,⠌,,garis miring,,/,ya
+13,134,⠍,m,,м,,ya
+14,234,⠎,s,,с,,ya
+15,1234,⠏,p,,п,,ya
+16,5,⠐,,"tanda huruf/pugar sesudah angka (Subagya, contoh panduan 2024; PR liblouis memakai 56) — belum dicek ke pedoman 2001",tanda huruf kecil Rusia; penyatu baris,,tidak
+17,15,⠑,e,angka 5 (sesudah tanda angka),е,,ya
+18,25,⠒,,titik dua,,:,ya
+19,125,⠓,h,angka 8 (sesudah tanda angka),х,,ya
+20,35,⠔,,bagian tanda bintang 35-35 dan lebih-kurang 26-35,bintang (*),,tidak
+21,135,⠕,o,,о,,ya
+22,235,⠖,,tanda seru,,!,ya
+23,1235,⠗,r,,р,,ya
+24,45,⠘,,,tanda kapital Rusia (opsional),,ya
+25,145,⠙,d,angka 4 (sesudah tanda angka),д,,ya
+26,245,⠚,j,angka 0 (sesudah tanda angka),ж,,ya
+27,1245,⠛,g,angka 7 (sesudah tanda angka),г,,ya
+28,345,⠜,,tanda sajak,,),ya
+29,1345,⠝,n,,н,,ya
+30,2345,⠞,t,,т,,ya
+31,12345,⠟,q,,ч,,ya
+32,6,⠠,,"tanda huruf kapital (6 = satu huruf, 6-6 = satu kata, 6-6-6 = rangkaian kata)",tanda huruf Latin kecil,,tidak
+33,16,⠡,,,ё,,ya
+34,26,⠢,,bagian tanda lebih-kurang 26-35,,?,ya
+35,126,⠣,,,,(,ya
+36,36,⠤,,tanda hubung; tanda pisah = 36-36,,-,ya
+37,136,⠥,u,,у,,ya
+38,236,⠦,,tanda tanya ATAU petik buka (ditentukan posisinya),«,,ya
+39,1236,⠧,v,,,,ya
+40,46,⠨,,tanda kursif ATAU tanda desimal di dalam angka,tanda huruf Latin kapital (juga angka Romawi),,tidak
+41,146,⠩,,,akar; @,,tidak
+42,246,⠪,,,э,,ya
+43,1246,⠫,,,я,,ya
+44,346,⠬,,,§,,ya
+45,1346,⠭,x,,щ,,ya
+46,2346,⠮,,,ы,,ya
+47,12346,⠯,,,й,,ya
+48,56,⠰,,,tanda huruf Yunani kecil; akhir pecahan,,tidak
+49,156,⠱,,,ш,,ya
+50,256,⠲,,titik,,.,ya
+51,1256,⠳,,,ю,,ya
+52,356,⠴,,petik tutup,»,,ya
+53,1356,⠵,z,,з,,ya
+54,2356,⠶,,kurung buka dan kurung tutup (sel yang sama),,( atau ),ya
+55,12356,⠷,,,ъ,,ya
+56,456,⠸,,,kursif; tanda kolom puisi (AngelinaReader: |),,ya
+57,1456,⠹,,,#; akhir akar,,tidak
+58,2456,⠺,w,,в,,ya
+59,12456,⠻,,,cetak tebal,,tidak
+60,3456,⠼,,tanda angka (huruf a–j sesudahnya dibaca angka),,tanda angka,ya
+61,13456,⠽,y,,,,ya
+62,23456,⠾,,,ь,,ya
+63,123456,⠿,,,,tanda coret (markout),ya
